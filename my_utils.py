@@ -1,11 +1,33 @@
+import sys
+
+
 def get_column(file_name, query_column, query_value, result_column=1):
-    """Return the values in result_column for rows where
-    query_column matches query_value. result_column defaults to 1."""
+    """Return the values in result_column, as integers, for rows where
+    query_column matches query_value. result_column defaults to 1.
+    Empty values are skipped."""
     results = []
-    f = open(file_name, 'r')
+
+    try:
+        f = open(file_name, 'r')
+    except FileNotFoundError:
+        print('Error: could not find the file ' + file_name)
+        sys.exit(1)
+    except PermissionError:
+        print('Error: no permission to read ' + file_name)
+        sys.exit(1)
+
     for line in f:
         values = line.rstrip().split(',')
         if values[query_column] == query_value:
-            results.append(values[result_column])
+            value = values[result_column]
+            if value == '':
+                continue
+            try:
+                results.append(int(float(value)))
+            except ValueError:
+                print('Error: could not convert "' + value +
+                      '" to an integer')
+                f.close()
+                sys.exit(1)
     f.close()
     return results
