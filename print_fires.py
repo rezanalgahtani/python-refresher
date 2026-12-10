@@ -1,5 +1,6 @@
 import argparse
-from my_utils import get_column
+import sys
+import my_utils
 
 
 def main():
@@ -13,11 +14,29 @@ def main():
                         help='Column number that holds the fire emissions')
     parser.add_argument('--file_name', type=str, required=True,
                         help='Name of the data file')
+    parser.add_argument('--operation', type=str,
+                        choices=['mean', 'median', 'std'],
+                        help='Optional: mean, median, or std of the values')
     args = parser.parse_args()
 
-    fires = get_column(args.file_name, args.country_column, args.country,
-                       result_column=args.fires_column)
-    print(fires)
+    fires = my_utils.get_column(args.file_name, args.country_column,
+                                args.country,
+                                result_column=args.fires_column)
+
+    if args.operation is None:
+        print(fires)
+        return
+
+    try:
+        if args.operation == 'mean':
+            print(my_utils.mean(fires))
+        elif args.operation == 'median':
+            print(my_utils.median(fires))
+        elif args.operation == 'std':
+            print(my_utils.std(fires))
+    except ValueError:
+        print('Error: no values found for ' + args.country)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

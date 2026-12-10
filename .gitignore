@@ -1,0 +1,4 @@
+ssshtest
+__pycache__/
+*.csv
+!test/data/*.csv
