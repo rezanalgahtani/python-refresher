@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pycodestyle
+        run: pip install pycodestyle
+
+      - name: Style checks
+        run: pycodestyle *.py test/unit/*.py
+
+      - name: Unit tests
+        run: python test/unit/test_my_utils.py
+
+      - name: Functional tests
+        run: bash test/func/test_print_fires.sh
