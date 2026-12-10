@@ -1,0 +1,7 @@
+name: swe4s
+channels:
+  - defaults
+dependencies:
+  - python
+  - pycodestyle
+prefix: /opt/anaconda3/envs/swe4s
