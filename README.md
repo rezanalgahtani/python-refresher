@@ -72,6 +72,12 @@ Both use `test/data/test_data.csv`, a small file of real rows copied from
 `Agrofood_co2_emission.csv` (United States 1990-1999, Holy See 1990-1991
 with empty fire values, and Canada 1990-1992).
 
+## Continuous integration
+GitHub Actions runs the checks in `.github/workflows/tests.yml`
+automatically when any branch is pushed and when a pull request is made
+on `master`. It runs the style checks (`pycodestyle`), the unit tests,
+and the functional tests. Results are on the repo's **Actions** tab.
+
 ## Style
 The code follows PEP 8. Check it with:
 
